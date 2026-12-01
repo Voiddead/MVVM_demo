@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="clr-namespace:_4var.ViewModels"
         Title="Калькулятор расхода топлива"
-        Height="400"
+        Height="430"
         Width="500"
         ResizeMode="NoResize"
         WindowStartupLocation="CenterScreen">
@@ -21,10 +21,11 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- Расстояние -->
         <TextBlock Grid.Row="0"
                    Text="Расстояние (км):"
                    FontSize="14"
@@ -33,10 +34,9 @@
         <TextBox Grid.Row="1"
                  Text="{Binding Distance, UpdateSourceTrigger=PropertyChanged}"
                  FontSize="14"
-                 Height="24"
+                 Height="28"
                  Margin="0,0,0,16"/>
 
-        <!-- Расход -->
         <TextBlock Grid.Row="2"
                    Text="Расход (л/100км):"
                    FontSize="14"
@@ -45,10 +45,9 @@
         <TextBox Grid.Row="3"
                  Text="{Binding Consumption, UpdateSourceTrigger=PropertyChanged}"
                  FontSize="14"
-                 Height="24"
+                 Height="28"
                  Margin="0,0,0,16"/>
 
-        <!-- Цена -->
         <TextBlock Grid.Row="4"
                    Text="Цена за литр (₽):"
                    FontSize="14"
@@ -57,16 +56,16 @@
         <TextBox Grid.Row="5"
                  Text="{Binding Price, UpdateSourceTrigger=PropertyChanged}"
                  FontSize="14"
-                 Height="24"
+                 Height="28"
                  Margin="0,0,0,16"/>
 
-        <!-- Результаты -->
-        <StackPanel Grid.Row="6">
+        <StackPanel Grid.Row="6"
+                    Margin="0,0,0,12">
 
             <TextBlock Text="{Binding ErrorText}"
                        Foreground="Red"
                        FontSize="13"
-                       Margin="0,0,0,4"/>
+                       Margin="0,0,0,5"/>
 
             <TextBlock Text="{Binding LitersText}"
                        FontSize="14"
@@ -75,6 +74,29 @@
             <TextBlock Text="{Binding CostText}"
                        FontSize="20"
                        FontWeight="Bold"/>
+
+        </StackPanel>
+
+        <StackPanel Grid.Row="7"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Left">
+
+            <Button Content="Рассчитать"
+                    Command="{Binding CalculateCommand}"
+                    Width="110"
+                    Height="30"
+                    Margin="0,0,8,0"/>
+
+            <Button Content="Сбросить"
+                    Command="{Binding ResetCommand}"
+                    Width="100"
+                    Height="30"
+                    Margin="0,0,8,0"/>
+
+            <Button Content="Копировать"
+                    Command="{Binding CopyCommand}"
+                    Width="110"
+                    Height="30"/>
 
         </StackPanel>
 

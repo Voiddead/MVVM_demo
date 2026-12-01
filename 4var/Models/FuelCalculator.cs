@@ -1,4 +1,6 @@
 ﻿
+using System;
+
 namespace _4var.Models
 {
     public class FuelCalculator
